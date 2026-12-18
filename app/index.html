@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>UniFi Protect</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" data-screen="loading">
+    <div id="status" class="status">Connecting…</div>
+
+    <main id="login-screen">
+      <div class="login-col">
+      <div class="login-card">
+        <h1>UniFi Protect TV</h1>
+        <p id="login-subtitle" class="subtitle">Sign in with your Ubiquiti account (persists across TV restarts)</p>
+
+        <form id="login-form" autocomplete="off">
+          <div id="cloud-fields">
+            <label class="field">
+              <span>Email / Username</span>
+              <input id="inp-email" class="nav-item" type="email" placeholder="you@example.com" />
+            </label>
+            <div class="field">
+              <span>Password</span>
+              <div class="pass-row">
+                <input id="inp-password" class="nav-item" type="password" placeholder="Password" />
+                <button type="button" id="btn-toggle-pass" class="nav-item show-btn">Show</button>
+              </div>
+            </div>
+            <label class="field hidden" id="mfa-wrap">
+              <span>2FA / MFA Code</span>
+              <input id="inp-mfa" class="nav-item" type="text" inputmode="numeric" placeholder="6-digit code" />
+            </label>
+            <label class="field console-field">
+              <span>Console address</span>
+              <input id="inp-console" class="nav-item" type="text" placeholder="IP address of the UniFi console" />
+            </label>
+          </div>
+          <div id="login-error" class="error hidden"></div>
+          <button type="submit" id="btn-signin" class="nav-item primary-btn">Sign In</button>
+        </form>
+      </div>
+      </div>
+      <!-- Sign-in from a phone. The panel holds no focusable element, so the remote never moves into it.
+           The text sits beside the QR code, so that the on-screen keyboard (top at about y = 640) never covers it. -->
+      <aside id="phone-panel">
+        <h2>Sign in with your phone</h2>
+        <div class="phone-row">
+          <div id="qr-box" class="qr-box hidden"></div>
+          <div class="phone-text">
+            <ol id="phone-steps" class="phone-steps">
+              <li>Point the phone camera at the code.</li>
+              <li>Fill in the form on the phone.</li>
+              <li>Tap Sign In on the phone.</li>
+            </ol>
+            <p id="pairing-countdown" class="pairing-countdown"></p>
+            <p id="pairing-status" class="pairing-status"></p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="camera-grid" class="camera-grid"></div>
+
+    <!-- Options panel: opens in the middle of the screen so that it cannot be missed. -->
+    <nav id="toolbar" class="options-panel bar-hidden">
+      <div class="modal-card">
+        <h2>Options <span id="toolbar-title" class="toolbar-title"></span></h2>
+        <div class="options-list">
+          <button type="button" id="btn-view" class="tool-btn"></button>
+          <button type="button" id="btn-reload" class="tool-btn">Reload cameras</button>
+          <button type="button" id="btn-account" class="tool-btn">Account and sign out</button>
+          <button type="button" id="btn-close-options" class="tool-btn">Close</button>
+        </div>
+      </div>
+    </nav>
+    <!-- Pointer mode: the button appears while the pointer is in the top right corner. -->
+    <button type="button" id="btn-options" class="options-btn">Options</button>
+    <div id="options-hint" class="options-hint">Top right for options</div>
+
+    <!-- The TV plays one video at a time, so one layer follows the focused tile or fills the screen. -->
+    <div id="live-layer">
+      <video id="live-video" muted playsinline></video>
+      <!-- Covers the video with the last snapshot until the first video frame shows. -->
+      <img id="live-still" alt="" />
+      <div id="live-label" class="cam-label"></div>
+    </div>
+
+    <div id="solo-bar" class="solo-bar">
+      <span id="solo-name"></span>
+      <span class="solo-actions">
+        <button type="button" id="btn-prev" class="tool-btn">◀ Previous</button>
+        <button type="button" id="btn-grid" class="tool-btn">↩ All cameras</button>
+        <button type="button" id="btn-next" class="tool-btn">Next ▶</button>
+      </span>
+    </div>
+
+    <div id="account-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Account</h2>
+        <p id="account-info" class="account-info"></p>
+        <div class="modal-actions">
+          <button type="button" id="btn-close-modal" class="nav-item tool-btn">Close</button>
+          <button type="button" id="btn-logout" class="nav-item tool-btn danger">Sign out</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="webOSTVjs-1.2.13/webOSTV.js"></script>
+  <script src="config.js"></script>
+  <script src="lib.js"></script>
+  <script src="vendor/qrcode-generator/qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

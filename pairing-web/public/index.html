@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>UniFi Protect TV</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <!-- The sign-in fields must match the TV form in app/index.html (rule in AGENTS.md, "Phone sign-in"). -->
+  <main class="login-card">
+    <h1>UniFi Protect TV</h1>
+    <p id="no-code" class="message hidden">Scan the code on the TV to open this page</p>
+
+    <div id="pairing" class="hidden">
+      <p id="login-subtitle" class="subtitle">Sign in with your Ubiquiti account (persists across TV restarts)</p>
+      <p id="ends" class="ends"></p>
+
+      <form id="login-form" novalidate>
+        <div id="cloud-fields">
+          <label class="field">
+            <span>Email / Username</span>
+            <input id="inp-email" type="email" placeholder="you@example.com" autocomplete="username" />
+          </label>
+          <div class="field" id="password-wrap">
+            <span>Password</span>
+            <div class="pass-row">
+              <input id="inp-password" type="password" placeholder="Password" autocomplete="current-password" />
+              <button type="button" id="btn-toggle-pass" class="show-btn">Show</button>
+            </div>
+          </div>
+          <label class="field hidden" id="mfa-wrap">
+            <span>2FA / MFA Code</span>
+            <input id="inp-mfa" type="text" inputmode="numeric" placeholder="6-digit code" autocomplete="one-time-code" />
+          </label>
+          <label class="field console-field" id="console-wrap">
+            <span>Console address</span>
+            <input id="inp-console" type="text" placeholder="IP address of the UniFi console" autocapitalize="off" />
+          </label>
+        </div>
+        <div id="login-error" class="error hidden"></div>
+        <button type="submit" id="btn-signin" class="primary-btn">Sign In</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

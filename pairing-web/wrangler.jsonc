@@ -1,0 +1,6 @@
+// The phone page of the sign-in from a phone: static assets only, no Worker script.
+// The Worker name comes from .env: deploy with scripts/deploy-pairing-web.sh.
+{
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" }
+}

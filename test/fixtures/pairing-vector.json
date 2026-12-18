@@ -1,0 +1,8 @@
+{
+  "tvPrivateKey": "6883bf7ad7bd9ccba9c2982bc96c4134d5f8c96c75744811ba72bcf0a0fb8f8f",
+  "token": "MiGaMaJ_o3k0WsJ8Zc4fpA",
+  "e": "BHBwQBCWZopXCVQm6YwiYwSsWDKRZFjmdwfCboM8pxmqsKPM-gmb9rjbNSII1Wenf096gVIZKA1EIpvLNl3YbXM",
+  "i": "B-NNHbhBq9y03-bU",
+  "c": "rlEf5sWZHHXrh1OiNFWuz86zfCcV2aXQqZ1iI_l9HVXnpUEXAncCc-1PeN4WL5xIyi24cYliAUrFmuk4NRzHYzqf3mScx0E4z47zgXGtdkFyhaYoOEPCpYd9b4uzvPEPrenByLHtReIsAMTnFIZdTk_cyyGOn1WUzc0KzlRvFc3Qb-jsvBkn8j2P",
+  "plaintext": "{\"v\":1,\"step\":\"login\",\"mode\":\"cloud\",\"email\":\"user@example.com\",\"password\":\"pässwörd \\\"quoted\\\"\",\"localHost\":\"10.0.0.1\"}"
+}

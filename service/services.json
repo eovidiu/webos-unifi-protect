@@ -1,0 +1,17 @@
+{
+  "id": "com.eovidiu.unifiprotect.service",
+  "description": "UniFi Protect Bridge Service",
+  "services": [
+    {
+      "name": "com.eovidiu.unifiprotect.service",
+      "description": "UniFi Protect auth and media proxy",
+      "commands": [
+        { "name": "session", "description": "Sign-in state and bridge address; subscribe to keep the service running" },
+        { "name": "login", "description": "Sign in to the console" },
+        { "name": "bootstrap", "description": "Cameras and live views" },
+        { "name": "logout", "description": "Forget the saved session" },
+        { "name": "pairing", "description": "Sign-in from a phone: subscribe while the sign-in screen shows; without subscribe, update the QR code values" }
+      ]
+    }
+  ]
+}

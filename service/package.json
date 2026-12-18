@@ -1,0 +1,6 @@
+{
+  "name": "com.eovidiu.unifiprotect.service",
+  "version": "0.2.0",
+  "main": "service.js",
+  "description": "UniFi Protect auth, persistence, and stream/snapshot bridge for webOS TV"
+}

@@ -1,0 +1,147 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #0a0e14; color: #eef3f8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hidden { display: none !important; }
+#app { position: relative; width: 100vw; height: 100vh; }
+
+/* One screen at a time, chosen by #app[data-screen] */
+#status, #login-screen, #camera-grid, #toolbar, #live-layer, #solo-bar { display: none; }
+#app[data-screen="loading"] #status { display: flex; }
+#app[data-screen="login"] #login-screen { display: flex; }
+#app[data-screen="wall"] #camera-grid { display: grid; }
+#app[data-screen="wall"] #toolbar { display: flex; }
+#app[data-screen="solo"] #solo-bar { display: flex; }
+#app[data-live] #live-layer { display: block; }
+
+.status { width: 100%; height: 100%; align-items: center; justify-content: center; font-size: 30px; color: #9ab; }
+
+/* Login. The on-screen keyboard covers the page from about y = 640 and does not resize it, so the card and the
+   phone panel end above y = 600. The card top and the QR code top share the line --signin-top. */
+#login-screen { --signin-top: 88px; --panel-heading: 56px; width: 100%; height: 100%; align-items: flex-start; background: radial-gradient(circle at top, #132238, #0a0e14 70%); }
+.login-col { flex: 0 0 50%; display: flex; justify-content: center; padding-top: var(--signin-top); }
+.login-card { width: 680px; padding: 20px 28px; border-radius: 14px; background: rgba(17,24,36,0.96); border: 1px solid #263449; box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+/* Phone sign-in panel: right half, no focusable element. The heading sits above the shared line. */
+#phone-panel { flex: 0 0 50%; padding: calc(var(--signin-top) - var(--panel-heading)) 40px 0; }
+#phone-panel h2 { height: var(--panel-heading); line-height: 40px; font-size: 28px; text-align: center; }
+/* Chrome 68 has no gap in flexbox: spacing comes from margins. The QR box carries its own margin, so a hidden box leaves no space. */
+.phone-row { display: flex; align-items: flex-start; }
+/* Black on white with a quiet zone of 4 modules inside the SVG. */
+.qr-box { flex: 0 0 400px; width: 400px; height: 400px; margin-right: 40px; background: #fff; border-radius: 8px; }
+.qr-box svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+.phone-text { flex: 1; min-width: 0; }
+.phone-steps { margin: 0; padding-left: 28px; font-size: 22px; line-height: 1.5; color: #d5dee9; }
+.pairing-countdown { margin-top: 20px; font-size: 22px; color: #9ab; }
+.pairing-countdown.warning { color: #fbbf24; font-weight: 600; }
+.pairing-status { margin-top: 12px; font-size: 22px; color: #eef3f8; }
+.login-card h1 { font-size: 24px; margin-bottom: 4px; }
+.subtitle { color: #9ab; font-size: 14px; margin-bottom: 12px; }
+.field { display: flex; flex-direction: column; margin-bottom: 10px; }
+.field > * + * { margin-top: 4px; }
+.field span { font-size: 13px; color: #b9c6d6; }
+.field input {
+  width: 100%; padding: 9px 12px; border-radius: 8px; border: 2px solid #263449;
+  background: #0c121c; color: #fff; font-size: 16px; outline: none;
+}
+.pass-row { display: flex; align-items: center; }
+.pass-row > * + * { margin-left: 8px; }
+.pass-row input { flex: 1; }
+.show-btn {
+  padding: 9px 16px; border-radius: 8px; border: 2px solid #2c3e55;
+  background: #162233; color: #e2e8f0; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.console-field { margin-top: 10px; margin-bottom: 0; opacity: 0.78; }
+.console-field input { font-size: 13px; padding: 7px 10px; }
+.primary-btn {
+  width: 100%; margin-top: 4px; padding: 11px; border-radius: 8px; border: 2px solid transparent;
+  background: #0078d4; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer;
+}
+.error { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: rgba(220,38,38,0.18); border: 1px solid #ef4444; color: #fecaca; font-size: 14px; }
+
+/* Focus ring */
+.focused, .nav-item:focus, .tool-btn:focus {
+  outline: 4px solid #00aaff !important;
+  outline-offset: -4px;
+  box-shadow: 0 0 0 3px rgba(0,170,255,0.45);
+}
+
+/* Camera wall: a square grid keeps every cell 16:9; the first camera may span 2x2 */
+.camera-grid {
+  width: 100vw; height: 100vh;
+  grid-template-columns: repeat(var(--cols, 4), 1fr);
+  grid-template-rows: repeat(var(--cols, 4), 1fr);
+  gap: 2px; background: #05070a;
+}
+.cam-tile { position: relative; overflow: hidden; background: #0f151f; cursor: pointer; }
+.cam-tile.hero { grid-column: span 2; grid-row: span 2; }
+.cam-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam-tile img:not([src]) { visibility: hidden; }
+#app[data-zone="toolbar"] .cam-tile.focused { outline: none !important; box-shadow: none; }
+/* 20 px keeps text inside the TV safe area on edge tiles */
+.cam-label {
+  position: absolute; left: 20px; bottom: 20px;
+  padding: 4px 12px; border-radius: 6px;
+  background: rgba(8,12,18,0.72); color: #eef3f8;
+  font-size: 20px; font-weight: 500;
+  display: flex; align-items: center;
+}
+.cam-dot { width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #22c55e; }
+.cam-dot.off { background: #ef4444; }
+.cam-tile.focused .cam-label { background: rgba(0,120,212,0.92); }
+
+/* Live video layer */
+#live-layer { position: absolute; z-index: 5; background: #000; overflow: hidden; }
+#live-video { width: 100%; height: 100%; display: block; object-fit: contain; }
+#live-still { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+#live-still:not([src]) { visibility: hidden; }
+#app[data-live="playing"] #live-still { display: none; }
+#app[data-screen="wall"] #live-layer { cursor: pointer; }
+#app[data-screen="wall"][data-zone="grid"] #live-layer { outline: 4px solid #00aaff; outline-offset: -4px; }
+#app[data-screen="solo"] #live-label { display: none; }
+#live-label { background: rgba(0,120,212,0.92); }
+#app[data-live="playing"] #live-label::before { content: "LIVE"; margin-right: 8px; font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #fff; background: #dc2626; border-radius: 4px; padding: 1px 7px; }
+
+/* Bars */
+.solo-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 9;
+  align-items: center; justify-content: space-between;
+  padding: 24px 40px; transition: opacity 0.25s;
+  background: linear-gradient(0deg, rgba(0,0,0,0.88), rgba(0,0,0,0));
+}
+.solo-bar > * + * { margin-left: 16px; }
+.bar-hidden { opacity: 0; pointer-events: none; }
+.options-panel { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 40; align-items: center; justify-content: center; background: rgba(0,0,0,0.72); }
+.options-panel.bar-hidden { display: none !important; }
+.toolbar-title { font-size: 22px; font-weight: 400; color: #9ab; margin-left: 12px; }
+.options-list { display: flex; flex-direction: column; }
+.options-list > * + * { margin-top: 16px; }
+.options-list .tool-btn { padding: 22px 28px; font-size: 32px; text-align: left; }
+.options-btn, .options-hint { display: none; position: absolute; top: 24px; right: 40px; z-index: 10; }
+#app[data-screen="wall"][data-zone="grid"] .options-hint { display: block; }
+#app[data-screen="wall"][data-zone="grid"] .options-btn.shown { display: block; }
+.options-btn.shown ~ .options-hint { visibility: hidden; }
+.options-btn {
+  padding: 26px 56px; border-radius: 12px; border: 3px solid #00aaff;
+  background: rgba(0,120,212,0.95); color: #fff; font-size: 40px; font-weight: 600; cursor: pointer;
+}
+.options-hint { padding: 3px 10px; border-radius: 6px; background: rgba(8,12,18,0.6); color: #cbd5e1; font-size: 18px; pointer-events: none; }
+#solo-name { font-size: 30px; font-weight: 600; }
+.solo-actions { display: flex; }
+.solo-actions > * + * { margin-left: 16px; }
+.tool-btn {
+  padding: 10px 24px; border-radius: 8px; border: 2px solid #334155;
+  background: rgba(15,23,42,0.88); color: #fff; font-size: 24px; cursor: pointer; white-space: nowrap;
+}
+.tool-btn.danger { background: #7f1d1d; border-color: #ef4444; }
+
+/* Account panel and toast */
+.modal { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.72); }
+.modal-card { width: 760px; padding: 36px; border-radius: 14px; background: #111824; border: 1px solid #2b3a50; }
+.modal-card h2 { margin-bottom: 16px; font-size: 32px; }
+.account-info { font-size: 24px; line-height: 1.6; color: #cbd5e1; margin-bottom: 28px; white-space: pre-line; }
+.modal-actions { display: flex; }
+.modal-actions > * + * { margin-left: 16px; }
+.modal-actions .tool-btn { flex: 1; padding: 14px; }
+.toast { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 60; padding: 12px 24px; border-radius: 8px; background: rgba(15,23,42,0.94); border: 1px solid #38bdf8; color: #fff; font-size: 24px; }

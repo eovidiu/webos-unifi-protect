@@ -1,0 +1,46 @@
+# Checks every push and pull request: setup values, compatibility with the oldest supported TV
+# (Chrome 68 page, Node.js 8 service), the tests, and a package build with placeholder values.
+# No secret is used, and the package is not uploaded.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Placeholders made at run time, so that no tracked file contains them and the setup-value check
+      # stays strict (design D10). The real values exist only in local builds.
+      - name: Set placeholder setup values
+        run: |
+          {
+            echo "UNIFI_CONSOLE_HOST=ci-${GITHUB_RUN_ID}-console.invalid"
+            echo "UNIFI_LIVEVIEW_NAME=ci-${GITHUB_RUN_ID}-liveview"
+            echo "PAIRING_ORIGIN=https://ci-${GITHUB_RUN_ID}-pairing.invalid"
+          } >> "$GITHUB_ENV"
+
+      # Node.js 8 runs the parse check and the smoke test of scripts/check-node8.sh.
+      - name: Set up Node.js 8
+        uses: actions/setup-node@v7
+        with:
+          node-version: 8.12.0
+      - name: Remember Node.js 8
+        run: echo "NODE8_BIN=$(command -v node)" >> "$GITHUB_ENV"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install the webOS CLI
+        run: npm install --global @webos-tools/cli@3.2.6
+
+      - name: Check and build
+        run: scripts/build.sh

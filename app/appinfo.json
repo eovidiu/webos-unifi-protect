@@ -1,0 +1,13 @@
+{
+  "id": "com.eovidiu.unifiprotect",
+  "version": "0.2.0",
+  "vendor": "Ovidiu",
+  "type": "web",
+  "main": "index.html",
+  "title": "UniFi Protect",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#0b1628",
+  "disableBackHistoryAPI": true,
+  "requiredACG": []
+}
